@@ -1,0 +1,60 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int     @id @default(autoincrement())
+  firstName String
+  lastName  String
+  email     String  @unique
+  password  String
+  role      Role    @default(STUDENT)
+  
+  coursesInstructed Course[] // Courses this user instructs
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("users")
+}
+
+model Course {
+  id               Int      @id @default(autoincrement())
+  title            String
+  price            Float?
+  tags             String
+  descriptions     String?
+  level            String
+  instruction      String
+  thumbnail        String?  
+  duration         Int      
+  lessonsCount     Int
+  studentsEnrolled Int      @default(0)
+  rating           Float?   @default(0)
+  totalReviews     Int      @default(0)
+  category         String
+  isPublished      Boolean  @default(false)
+  instructorId     Int?     // Add the ? here
+  instructor       User?    @relation(fields: [instructorId], references: [id])
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("courses")
+}
+
+
+
+enum Role {
+  STUDENT
+  INSTRUCTOR
+  ADMIN
+}
