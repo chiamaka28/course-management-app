@@ -43,9 +43,28 @@ app.post("/api/courses", async (req: Request, res: Response): Promise<void> => {
 });
 
 app.get("/api/courses", async (req: Request, res: Response): Promise<void> => {
+
+
+  const page = Number(req.query.page) || 1;
+  const limit = Number(req.query.limit) || 20;
+  const skip = (page - 1) * limit;
+
+
   try {
-    const courses = await prisma.course.findMany();   
-    res.json(courses);
+    const totalCourses = await prisma.course.count();
+
+    const courses = await prisma.course.findMany({
+      skip: skip,
+      take: limit
+    });
+    res.status(200).json({
+      courses: courses,
+      pagination: {
+        currentPage: page,
+        totalPages: Math.ceil(totalCourses / limit),
+        totalCourses: totalCourses,
+        coursesPerPage: limit
+      }});
   } catch (err) {
     res.status(400).json(err);
   }
