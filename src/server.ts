@@ -70,7 +70,7 @@ app.get("/api/courses", async (req: Request, res: Response): Promise<void> => {
   }
 });
 
-app.get("/api/course/:id", async (req: Request, res: Response): Promise<void> => {
+app.get("/api/courses/:id", async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
   try {
     const course = await prisma.course.findUnique({
@@ -89,7 +89,7 @@ app.get("/api/course/:id", async (req: Request, res: Response): Promise<void> =>
   }
 });
 
-app.patch("/api/course/:id", async (req: Request, res: Response): Promise<void> => {
+app.patch("/api/courses/:id", async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
 
   if (isNaN(Number(id))) {
