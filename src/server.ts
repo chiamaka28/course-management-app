@@ -3,8 +3,13 @@ import type { Request, Response } from 'express';
 import { PrismaClient } from "@prisma/client";
 
 
+
+
 const app = express();
 app.use(express.json());
+
+const cors = require('cors');
+app.use(cors());
 
 const prisma = new PrismaClient();
 
